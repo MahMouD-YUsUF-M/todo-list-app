@@ -39,3 +39,7 @@ class ForbiddenActionException(ClientException):
 
 class CategoryValidationException(ClientException):
     pass
+
+
+class TaskValidationException(ClientException):
+    pass

@@ -95,7 +95,6 @@ class Status(Model):
     id_status = sa.Column(INT, primary_key=True)
     code = sa.Column(sa.String(50), nullable=False, unique=True)
     label = sa.Column(sa.String(50), nullable=True)
-
     created_at = sa.Column(types.TIMESTAMP, server_default=text('CURRENT_TIMESTAMP'), nullable=False, index=True)
     updated_at = sa.Column(
         types.TIMESTAMP,

@@ -1,1 +1,1 @@
-from . import category
+from . import category, task
