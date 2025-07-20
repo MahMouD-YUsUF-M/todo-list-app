@@ -1,29 +1,29 @@
 # Todolist APIs
 
----
+______________________________________________________________________
 
 ## Header Parameters
 
 The following header parameters are required across all APIs:
 
-|  Parameter  |  Type  | Required |          Description           |
+| Parameter | Type | Required | Description |
 |:-----------:|:------:|:--------:|:------------------------------:|
-| X-User-Code | String |   Yes    | Unique identifier for the user |
+| X-User-Code | String | Yes | Unique identifier for the user |
 
----
+______________________________________________________________________
 
 ## List of APIs
 
 1. [Get Categories](#get-categories)
-2. [Add Category](#add-category)
-3. [Update Category](#update-category)
-4. [Delete Category](#delete-category)
-5. [Get Task](#get-task)
-6. [Add Task](#add-task)
-7. [Update Task](#update-task)
-8. [Delete Task](#delete_task)
+1. [Add Category](#add-category)
+1. [Update Category](#update-category)
+1. [Delete Category](#delete-category)
+1. [Get Task](#get-task)
+1. [Add Task](#add-task)
+1. [Update Task](#update-task)
+1. [Delete Task](#delete_task)
 
----
+______________________________________________________________________
 
 ## Get Categories
 
@@ -74,7 +74,7 @@ None
 }
 ```
 
----
+______________________________________________________________________
 
 ## Add Category
 
@@ -90,9 +90,9 @@ POST /v1/categories
 
 ### Request Body Parameters
 
-| Parameter |  Type  | Required |                   Description                    |
+| Parameter | Type | Required | Description |
 |:---------:|:------:|:--------:|:------------------------------------------------:|
-|   label   | String |   Yes    | Category label (must be alphanumeric characters) |
+| label | String | Yes | Category label (must be alphanumeric characters) |
 
 ### Payload
 
@@ -123,7 +123,7 @@ POST /v1/categories
 }
 ```
 
----
+______________________________________________________________________
 
 ## Update Category
 
@@ -139,15 +139,15 @@ PUT /v1/categories/{code}
 
 ### Path Parameters
 
-| Parameter |  Type  | Required |         Description         |
+| Parameter | Type | Required | Description |
 |:---------:|:------:|:--------:|:---------------------------:|
-|   code    | String |   Yes    | Unique code of the category |
+| code | String | Yes | Unique code of the category |
 
 ### Request Body Parameters
 
-| Parameter |  Type  | Required |    Description     |
+| Parameter | Type | Required | Description |
 |:---------:|:------:|:--------:|:------------------:|
-|   label   | String |   Yes    | New category label |
+| label | String | Yes | New category label |
 
 ### Payload
 
@@ -186,7 +186,7 @@ PUT /v1/categories/{code}
 }
 ```
 
----
+______________________________________________________________________
 
 ## Delete Category
 
@@ -202,9 +202,9 @@ DELETE /v1/categories/{code}
 
 ### Path Parameters
 
-| Parameter |  Type  | Required |         Description         |
+| Parameter | Type | Required | Description |
 |:---------:|:------:|:--------:|:---------------------------:|
-|   code    | String |   Yes    | Unique code of the category |
+| code | String | Yes | Unique code of the category |
 
 ### Response
 
@@ -235,7 +235,8 @@ DELETE /v1/categories/{code}
 }
 ```
 
----
+______________________________________________________________________
+
 ## Get Task
 
 - This API returns a list of all tasks belonging to the authenticated user or a specific task .
@@ -249,56 +250,58 @@ GET /v1/tasks
 
 ### Path Parameters
 
-| Parameter |  Type  | Required |       Description       |
+| Parameter | Type | Required | Description |
 |:---------:|:------:|:--------:|:-----------------------:|
-|   code    | String |    No    | Unique code of the task |
+| code | String | No | Unique code of the task |
 
 ### Query Parameters
 
 None
 
-### Response 
+### Response
 
 #### For all tasks
+
 ```json
+
 {
   "success": true,
   "code": 200,
   "message": "",
-  "data": [
-    {
-      "code": "C1642123456789",
-      "title": "Task 1",
-      "description": "",
-      "priority": "2",
-      "category":
+  "data": {
+    "tasks": [
       {
-      "code": "C13095328975", 
-      "label": "Work"
+        "title": "toto",
+        "status_code": "string",
+        "category_code": "C1752679233651"
       },
-      "status":{
-        "code": "C1309534375", 
-        "label": "Pending"
-      },
-      "due_date": "20/8/2025"
-    },
-     {
-      "code": "C164223489",
-      "title": "Task 1",
-      "description": "",
-      "priority": "3",
-      "category":
       {
-      "code": "C13095452975", 
-      "label": "Home"
+        "title": "toto",
+        "status_code": "string",
+        "category_code": "C1752679233651"
+      }
+    ],
+    "categories": [
+      {
+        "code": "T1752754311127",
+        "label": "string"
       },
-      "status":{
-        "code": "C1309534375", 
-        "label": "Frozen"
+      {
+        "code": "T1752871517534",
+        "label": "string"
+      }
+    ],
+    "statuses": [
+      {
+        "code": "T1752754311127",
+        "label": "label"
       },
-      "due_date": "20/8/2022"
-    }
-  ]
+      {
+        "code": "T1752871517534",
+        "label": "label"
+      }
+    ]
+  }
 }
 ```
 
@@ -309,24 +312,27 @@ None
   "success": true,
   "code": 200,
   "message": "",
-  "data": [
-    {
-      "code": "C1642123456789",
-      "title": "Task 1",
-      "description": "",
-      "priority": "1",
-      "category":
+  "data": {
+    "tasks": [
       {
-      "code": "C13095328975", 
-      "label": "Work"
-      },
-      "status":{
-        "code": "C1309534375", 
-        "label": "Pending"
-      },
-      "due_date": "20/8/2025"
-    }
-  ]
+        "title": "toto",
+        "status_code": "string",
+        "category_code": "C1752679233651"
+      }
+    ],
+    "categories": [
+      {
+        "code": "T1752754311127",
+        "label": "string"
+      }
+    ],
+    "statuses": [
+      {
+        "code": "T1752754311127",
+        "label": "label"
+      }
+    ]
+  }
 }
 ```
 
@@ -340,7 +346,6 @@ None
 }
 ```
 
-
 ### Error Response
 
 #### For specific task
@@ -353,7 +358,7 @@ None
 }
 ```
 
----
+______________________________________________________________________
 
 ## Add Task
 
@@ -368,14 +373,14 @@ POST /v1/task
 
 ### Request Body Parameters
 
-|   Parameter   |  Type  | Required |          Description          |
-|:-------------:|:------:|:--------:|:-----------------------------:|
-| category_code | String |   Yes    |              ...              |
-|     title     | String |   Yes    |     the title of the task     |
-|  description  | String |    No    | the description  of the task  |
-|   priority    |  Int   |   Yes    |   the priority  of the task   |
-|   due_date    |  Date  |   Yes    | the Date which task ended at  |
-|  status_code  | String |   Yes    |              ..               |
+| Parameter | Type | Required | Description |
+|:-------------:|:------:|:--------:|:----------------------------:|
+| category_code | String | Yes | ... |
+| title | String | Yes | the title of the task |
+| description | String | No | the description of the task |
+| priority | Int | Yes | the priority of the task |
+| due_date | Date | Yes | the Date which task ended at |
+| status_code | String | Yes | .. |
 
 ### Payload
 
@@ -411,14 +416,13 @@ POST /v1/task
 }
 ```
 
----
+______________________________________________________________________
 
 ## Update Task
 
 - This API updates an existing task belonging to the authenticated user.
 - Users can only update task they own.
 - The task must exist and be active.
-
 
 ### End Point
 
@@ -428,21 +432,20 @@ PUT /v1/task/{code}
 
 ### Path Parameters
 
-| Parameter |  Type  | Required |       Description       |
+| Parameter | Type | Required | Description |
 |:---------:|:------:|:--------:|:-----------------------:|
-|   code    | String |   Yes    | Unique code of the task |
-
+| code | String | Yes | Unique code of the task |
 
 ### Request Body Parameters
 
-|   Parameter   |  Type  | Required |           Description            |
+| Parameter | Type | Required | Description |
 |:-------------:|:------:|:--------:|:--------------------------------:|
-| category_code | String |    NO    |        New category_code         |
-|     title     | String |    NO    |    the  New title of the task    |
-|  description  | String |    No    | the New description  of the task |
-|   priority    |  Int   |    NO    |  the New priority  of the task   |
-|   due_date    |  Date  |    NO    | the New Date which task ended at |
-|  status_code  | String |    NO    |         New status_code          |
+| category_code | String | NO | New category_code |
+| title | String | NO | the New title of the task |
+| description | String | No | the New description of the task |
+| priority | Int | NO | the New priority of the task |
+| due_date | Date | NO | the New Date which task ended at |
+| status_code | String | NO | New status_code |
 
 ### Payload
 
@@ -506,10 +509,9 @@ DELETE  /v1/task/{code}
 
 ### Path Parameters
 
-| Parameter |  Type  | Required |       Description       |
+| Parameter | Type | Required | Description |
 |:---------:|:------:|:--------:|:-----------------------:|
-|   code    | String |   Yes    | Unique code of the task |
-
+| code | String | Yes | Unique code of the task |
 
 ### Response
 
@@ -540,18 +542,4 @@ DELETE  /v1/task/{code}
 }
 ```
 
----
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+______________________________________________________________________

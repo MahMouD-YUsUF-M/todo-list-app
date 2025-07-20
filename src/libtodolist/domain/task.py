@@ -8,22 +8,22 @@ from libtodolist.messages import category, status
 from libutil.util import BaseModel
 from libtodolist.data import entities
 from libtodolist.exceptions import ForbiddenActionException, TaskValidationException
+from libtodolist.messages import task
 
 
 def task_format(raw_rows):
-    tasks = []
+
+    the_tasks = []
+    the_categories = []
+    the_statuses = []
+    the_task = task.Tasks(tasks=the_tasks, categories=the_categories, statuses=the_statuses)
     for row in raw_rows:
-        tasks.append(
-            {
-                "code": row["code"],
-                "title": row["title"],
-                "description": row["description"],
-                "priority": row["priority"],
-                "category": {"code": row["Category_code"], "label": row["Category_label"]},
-                "status": {"code": row["Status_code"], "label": row["Status_label"]},
-            }
+        the_task.tasks.append(
+            task.TaskForTasks(title=row["title"], status_code=row["Status_code"], category_code=row["Category_code"])
         )
-    return tasks
+        the_task.categories.append(task.CategoryForTask(code=row["code"], label=row["Category_label"]))
+        the_task.statuses.append(task.StatusForTasks(code=row["code"], label=row["Status_label"]))
+    return the_task
 
 
 class GetTasks(BaseModel):
@@ -32,6 +32,7 @@ class GetTasks(BaseModel):
         raw_rows = entities.task.get_all_user_tasks(session.conn, ctx.id_user)
         print(raw_rows)
         tasks = task_format(raw_rows)
+        print(tasks)
         return tasks
 
 
