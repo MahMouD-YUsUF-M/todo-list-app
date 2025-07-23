@@ -1,11 +1,12 @@
 from fastapi import APIRouter
 from fastapi.params import Depends
 from starlette.requests import Request
-from .dependencies import get_request_context
+
+from libtodolist import domain
 from libtodolist.context import RequestContext
 from libtodolist.db_session import TodolistSession
-from libtodolist import domain
 from libtodolist.messages.task import GetTaskResponse, ResponseBaseModel
+from .dependencies import get_request_context
 
 router = APIRouter()
 

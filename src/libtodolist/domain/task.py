@@ -1,14 +1,11 @@
 from datetime import datetime
-from typing import Any
 from unicodedata import category
-
-from libtodolist.exceptions import TaskValidationException
-from libtodolist.messages import category, status
-
-from libutil.util import BaseModel
+from typing import Optional
 from libtodolist.data import entities
 from libtodolist.exceptions import ForbiddenActionException, TaskValidationException
+from libtodolist.messages import category, status
 from libtodolist.messages import task
+from libutil.util import BaseModel
 
 
 def task_format(raw_rows):
@@ -30,9 +27,7 @@ class GetTasks(BaseModel):
 
     def execute(self, ctx, session):
         raw_rows = entities.task.get_all_user_tasks(session.conn, ctx.id_user)
-        print(raw_rows)
         tasks = task_format(raw_rows)
-        print(tasks)
         return tasks
 
 
@@ -40,15 +35,15 @@ class GetTaskByCode(BaseModel):
     code: str
 
     def execute(self, ctx, session):
-        raw_rows = entities.task.get_user_specific_tasks(session.conn, ctx.id_user, self.code)
+        raw_rows = entities.task.get_all_user_tasks(session.conn, ctx.id_user, self.code)
         tasks = task_format(raw_rows)
         return tasks
 
 
 class AddTask(BaseModel):
-    title: str
-    description: str
-    priority: int
+    title: Optional[str] = None
+    description: Optional[str] = None
+    priority: Optional[int] = None
     category_code: str
     status_code: str
 
@@ -71,9 +66,9 @@ class AddTask(BaseModel):
 class UpdateTask(BaseModel):
 
     class Task(BaseModel):
-        title: str
-        description: str
-        priority: int
+        title: Optional[str] = None
+        description: Optional[str] = None
+        priority: Optional[int] = None
         category: category.Category
         status: status.Status
 
@@ -94,8 +89,8 @@ class UpdateTask(BaseModel):
             id_status,
         )
 
-    def _valdiate(self, conn, ctx):
-        task = entities.task.get_user_specific_tasks(conn.conn, ctx.id_user, self.code)
+    def _validate(self, conn, ctx):
+        task = entities.task.get_all_user_tasks(conn.conn, ctx.id_user, self.code)
 
         if not task:
             raise TaskValidationException(f"Task {self.code} does not exist!")
@@ -108,10 +103,10 @@ class DeleteTask(BaseModel):
     code: str
 
     def execute(self, ctx, session):
-        entities.task.delete_task_by_code(session.conn, self.code)
+        entities.task.delete_task_by_code(session.conn, ctx.id_user, self.code)
 
-    def _valdiate(self, conn, ctx):
-        task = entities.task.get_user_specific_tasks(conn.conn, ctx.id_user, self.code)
+    def _validate(self, conn, ctx):
+        task = entities.task.get_all_user_tasks(conn.conn, ctx.id_user, self.code)
 
         if not task:
             raise TaskValidationException(f"Task {self.code} does not exist!")

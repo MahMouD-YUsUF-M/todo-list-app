@@ -1,35 +1,34 @@
-from libtodolist.data.models import tables
 from jsql import sql
+
+from libtodolist.data.models import tables
 from libutil.sqlutil import insert_row
 
 
-def get_all_user_tasks(conn, id_user):
+def get_all_user_tasks(conn, id_user, code=None):
     return sql(
         conn,
         '''
-        select T.code , T.title , T.description , T.priority, 
-               C.code as Category_code,C.label Category_label , 
-               S.code as Status_code, S.label as Status_label
-        from task as T 
-        join category as C on T.id_category = C.id_category
-        join status as S on T.id_status = S.id_status 
-            WHERE T.id_user = :id_user and T.is_active = 1 
-        ''',
-        id_user=id_user,
-    ).dicts()
+    select t.code,
+       t.title,
+       t.description,
+       t.priority,
 
+       c.code  as Category_code,
+       c.label as Category_label,
 
-def get_user_specific_tasks(conn, id_user, code):
-    return sql(
-        conn,
-        '''
-        select T.code , T.title , T.description , T.priority, 
-               C.code as Category_code,C.label Category_label , 
-               S.code as Status_code, S.label as Status_label
-        from task as T 
-        join category as C on T.id_category = C.id_category
-        join status as S on T.id_status = S.id_status 
-            WHERE T.code=:code and T.id_user = :id_user and T.is_active = 1 
+       s.code  as Status_code,
+       s.label as Status_label
+
+from task as t
+         join category as c on t.id_category = c.id_category
+
+         join status as s on t.id_status = s.id_status
+
+WHERE t.id_user = :id_user
+  and t.is_active = 1
+           {% if code is not none %}
+          AND code = :code
+        {% endif %}
         ''',
         id_user=id_user,
         code=code,
@@ -50,13 +49,20 @@ def insert_task(conn, id_user, code, title, description, priority, id_category, 
     insert_row(conn, tables.Task, row)
 
 
-def update_task(conn, id_user, code, title, description, priority, id_category, id_status):
+def update_task(conn, id_user, code, title=None, description=None, priority=None, id_category=None, id_status=None):
     return sql(
         conn,
         '''
-           UPDATE task 
-           SET title = :title , description = :description , priority = :priority
-           WHERE code = :code and id_user = :id_user and id_category = :id_category 
+        UPDATE task
+        SET
+            {%-
+        set comma = joiner(", ") %}
+            {%- if title is not none %}{{ comma() }} title = :title{% endif %}
+            {%- if description is not none %}{{ comma() }} description = :description{% endif %}
+            {%- if priority is not none %}{{ comma() }} priority = :priority{% endif %}
+            {%- if id_category is not none %}{{ comma() }} id_category = :id_category{% endif %}
+            {%- if id_status is not none %}{{ comma() }} id_status = :id_status{% endif %}
+        WHERE code = :code AND id_user = :id_user
         ''',
         code=code,
         id_user=id_user,

@@ -6,22 +6,22 @@ ______________________________________________________________________
 
 The following header parameters are required across all APIs:
 
-| Parameter | Type | Required | Description |
+|  Parameter  |  Type  | Required |          Description           |
 |:-----------:|:------:|:--------:|:------------------------------:|
-| X-User-Code | String | Yes | Unique identifier for the user |
+| X-User-Code | String |   Yes    | Unique identifier for the user |
 
 ______________________________________________________________________
 
 ## List of APIs
 
 1. [Get Categories](#get-categories)
-1. [Add Category](#add-category)
-1. [Update Category](#update-category)
-1. [Delete Category](#delete-category)
-1. [Get Task](#get-task)
-1. [Add Task](#add-task)
-1. [Update Task](#update-task)
-1. [Delete Task](#delete_task)
+2. [Add Category](#add-category)
+3. [Update Category](#update-category)
+4. [Delete Category](#delete-category)
+5. [Get Task](#get-task)
+6. [Add Task](#add-task)
+7. [Update Task](#update-task)
+8. [Delete Task](#delete_task)
 
 ______________________________________________________________________
 
@@ -90,9 +90,9 @@ POST /v1/categories
 
 ### Request Body Parameters
 
-| Parameter | Type | Required | Description |
+| Parameter |  Type  | Required |                   Description                    |
 |:---------:|:------:|:--------:|:------------------------------------------------:|
-| label | String | Yes | Category label (must be alphanumeric characters) |
+|   label   | String |   Yes    | Category label (must be alphanumeric characters) |
 
 ### Payload
 
@@ -139,15 +139,15 @@ PUT /v1/categories/{code}
 
 ### Path Parameters
 
-| Parameter | Type | Required | Description |
+| Parameter |  Type  | Required |         Description         |
 |:---------:|:------:|:--------:|:---------------------------:|
-| code | String | Yes | Unique code of the category |
+|   code    | String |   Yes    | Unique code of the category |
 
 ### Request Body Parameters
 
-| Parameter | Type | Required | Description |
+| Parameter |  Type  | Required |    Description     |
 |:---------:|:------:|:--------:|:------------------:|
-| label | String | Yes | New category label |
+|   label   | String |   Yes    | New category label |
 
 ### Payload
 
@@ -202,9 +202,9 @@ DELETE /v1/categories/{code}
 
 ### Path Parameters
 
-| Parameter | Type | Required | Description |
+| Parameter |  Type  | Required |         Description         |
 |:---------:|:------:|:--------:|:---------------------------:|
-| code | String | Yes | Unique code of the category |
+|   code    | String |   Yes    | Unique code of the category |
 
 ### Response
 
@@ -248,11 +248,16 @@ ______________________________________________________________________
 GET /v1/tasks
 ```
 
+##### For Specific Task
+```http request
+GET /v1/tasks/{code}
+```
+
 ### Path Parameters
 
-| Parameter | Type | Required | Description |
+| Parameter |  Type  | Required |       Description       |
 |:---------:|:------:|:--------:|:-----------------------:|
-| code | String | No | Unique code of the task |
+|   code    | String |    No    | Unique code of the task |
 
 ### Query Parameters
 
@@ -373,14 +378,14 @@ POST /v1/task
 
 ### Request Body Parameters
 
-| Parameter | Type | Required | Description |
+|   Parameter   |  Type  | Required |         Description          |
 |:-------------:|:------:|:--------:|:----------------------------:|
-| category_code | String | Yes | ... |
-| title | String | Yes | the title of the task |
-| description | String | No | the description of the task |
-| priority | Int | Yes | the priority of the task |
-| due_date | Date | Yes | the Date which task ended at |
-| status_code | String | Yes | .. |
+| category_code | String |   Yes    | the category_code  for task  |
+|     title     | String |   Yes    |    the title of the task     |
+|  description  | String |    No    | the description of the task  |
+|   priority    |  Int   |   Yes    |   the priority of the task   |
+|   due_date    |  Date  |    No    | the Date which task ended at |
+|  status_code  | String |   Yes    |  the status_code   for task  |
 
 ### Payload
 
@@ -432,20 +437,20 @@ PUT /v1/task/{code}
 
 ### Path Parameters
 
-| Parameter | Type | Required | Description |
+| Parameter |  Type  | Required |       Description       |
 |:---------:|:------:|:--------:|:-----------------------:|
-| code | String | Yes | Unique code of the task |
+|   code    | String |   Yes    | Unique code of the task |
 
 ### Request Body Parameters
 
-| Parameter | Type | Required | Description |
+|   Parameter   |  Type  | Required |           Description            |
 |:-------------:|:------:|:--------:|:--------------------------------:|
-| category_code | String | NO | New category_code |
-| title | String | NO | the New title of the task |
-| description | String | No | the New description of the task |
-| priority | Int | NO | the New priority of the task |
-| due_date | Date | NO | the New Date which task ended at |
-| status_code | String | NO | New status_code |
+| category_code | String |    NO    |        New category_code         |
+|     title     | String |    NO    |    the New title of the task     |
+|  description  | String |    No    | the New description of the task  |
+|   priority    |  Int   |    NO    |   the New priority of the task   |
+|   due_date    |  Date  |    NO    | the New Date which task ended at |
+|  status_code  | String |    NO    |         New status_code          |
 
 ### Payload
 
@@ -477,7 +482,7 @@ PUT /v1/task/{code}
 {
   "success": false,
   "code": 403,
-  "message": "there is no category with this code "
+  "message": "There is no category with this code."
 }
 ```
 
@@ -485,7 +490,7 @@ PUT /v1/task/{code}
 {
   "success": false,
   "code": 403,
-  "message": "there date was ended "
+  "message": "The date came to an end."
 }
 ```
 
@@ -509,9 +514,9 @@ DELETE  /v1/task/{code}
 
 ### Path Parameters
 
-| Parameter | Type | Required | Description |
+| Parameter |  Type  | Required |       Description       |
 |:---------:|:------:|:--------:|:-----------------------:|
-| code | String | Yes | Unique code of the task |
+|   code    | String |   Yes    | Unique code of the task |
 
 ### Response
 

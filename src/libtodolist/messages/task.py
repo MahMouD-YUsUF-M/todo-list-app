@@ -1,7 +1,7 @@
-from libtodolist.messages.category import Category
+from typing import List
+
 from libtodolist.messages.common import ResponseBaseModel
 from libutil.util import BaseModel
-from typing import List
 
 
 class CategoryForTask(BaseModel):
