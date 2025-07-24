@@ -249,6 +249,7 @@ GET /v1/tasks
 ```
 
 ##### For Specific Task
+
 ```http request
 GET /v1/tasks/{code}
 ```

@@ -20,9 +20,9 @@ def get_all_user_tasks(conn, id_user, code=None):
        s.label as Status_label
 
 from task as t
-         join category as c on t.id_category = c.id_category
+       INNER JOIN   category as c on t.id_category = c.id_category
 
-         join status as s on t.id_status = s.id_status
+         INNER JOIN  status as s on t.id_status = s.id_status
 
 WHERE t.id_user = :id_user
   and t.is_active = 1
@@ -49,21 +49,31 @@ def insert_task(conn, id_user, code, title, description, priority, id_category, 
     insert_row(conn, tables.Task, row)
 
 
+from jinja2 import Template
+
+
 def update_task(conn, id_user, code, title=None, description=None, priority=None, id_category=None, id_status=None):
+    template = Template(
+        '''
+        {% set fields = [] %}
+        {% if title is not none %} {% set _ = fields.append("title = :title") %} {% endif %}
+        {% if description is not none %} {% set _ = fields.append("description = :description") %} {% endif %}
+        {% if priority is not none %} {% set _ = fields.append("priority = :priority") %} {% endif %}
+        {% if id_category is not none %} {% set _ = fields.append("id_category = :id_category") %} {% endif %}
+        {% if id_status is not none %} {% set _ = fields.append("id_status = :id_status") %} {% endif %}
+        UPDATE task
+        SET {{ fields | join(", ") }}
+        WHERE code = :code AND id_user = :id_user
+    '''
+    )
+
+    rendered_sql = template.render(
+        title=title, description=description, priority=priority, id_category=id_category, id_status=id_status
+    )
+
     return sql(
         conn,
-        '''
-        UPDATE task
-        SET
-            {%-
-        set comma = joiner(", ") %}
-            {%- if title is not none %}{{ comma() }} title = :title{% endif %}
-            {%- if description is not none %}{{ comma() }} description = :description{% endif %}
-            {%- if priority is not none %}{{ comma() }} priority = :priority{% endif %}
-            {%- if id_category is not none %}{{ comma() }} id_category = :id_category{% endif %}
-            {%- if id_status is not none %}{{ comma() }} id_status = :id_status{% endif %}
-        WHERE code = :code AND id_user = :id_user
-        ''',
+        rendered_sql,
         code=code,
         id_user=id_user,
         id_category=id_category,
