@@ -1,6 +1,5 @@
 from fastapi import APIRouter
 from fastapi.params import Depends
-from starlette.requests import Request
 
 from libtodolist import domain
 from libtodolist.context import RequestContext

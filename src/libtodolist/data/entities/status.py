@@ -29,12 +29,11 @@ def get_by_code(conn, code):
     return sql(
         conn,
         '''
-        SELECT 
-            id_status , 
-                  code, 
-                  label
-        FROM status
-            WHERE code = :code
+SELECT id_status,
+       code,
+       label
+FROM status
+WHERE code = :code
         ''',
         code=code,
     )

@@ -1,6 +1,7 @@
 from datetime import datetime
-from unicodedata import category
 from typing import Optional
+from unicodedata import category
+
 from libtodolist.data import entities
 from libtodolist.exceptions import ForbiddenActionException, TaskValidationException
 from libtodolist.messages import category, status

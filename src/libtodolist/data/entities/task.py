@@ -8,7 +8,7 @@ def get_all_user_tasks(conn, id_user, code=None):
     return sql(
         conn,
         '''
-    select t.code,
+SELECT t.code,
        t.title,
        t.description,
        t.priority,
@@ -19,14 +19,13 @@ def get_all_user_tasks(conn, id_user, code=None):
        s.code  as Status_code,
        s.label as Status_label
 
-from task as t
-       INNER JOIN   category as c on t.id_category = c.id_category
+FROM task as t
+         INNER JOIN category as c on t.id_category = c.id_category
 
-         INNER JOIN  status as s on t.id_status = s.id_status
+         INNER JOIN status as s on t.id_status = s.id_status
 
 WHERE t.id_user = :id_user
-  and t.is_active = 1
-           {% if code is not none %}
+  and t.is_active = 1 {% if code is not none %}
           AND code = :code
         {% endif %}
         ''',
@@ -88,8 +87,10 @@ def delete_task_by_code(conn, id_user, code):
     return sql(
         conn,
         '''
-               DELETE FROM task 
-                   where code = :code and id_user = :id_user 
+DELETE
+FROM task
+where code = :code
+  and id_user = :id_user  
                ''',
         code=code,
         id_user=id_user,
