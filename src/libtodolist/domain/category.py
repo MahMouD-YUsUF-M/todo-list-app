@@ -28,7 +28,7 @@ class AddCategory(BaseModel):
         code = self._generate_category_code()
         entities.category.insert_category(session.conn, ctx.id_user, code, self.label)
 
-    def __generate_category_code(self):
+    def _generate_category_code(self):
         return f"C{int(datetime.now().timestamp() * 1000)}"
 
 

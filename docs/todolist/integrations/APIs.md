@@ -260,9 +260,13 @@ GET /v1/tasks/{code}
 |:---------:|:------:|:--------:|:-----------------------:|
 |   code    | String |    No    | Unique code of the task |
 
-### Query Parameters
 
-None
+### Path ParametersFor Specific Task
+| Parameter |  Type  | Required |       Description       |
+|:---------:|:------:|:--------:|:-----------------------:|
+|   code    | String |   Yes    | Unique code of the task |
+
+
 
 ### Response
 
@@ -384,7 +388,7 @@ POST /v1/task
 | category_code | String |   Yes    | the category_code  for task  |
 |     title     | String |   Yes    |    the title of the task     |
 |  description  | String |    No    | the description of the task  |
-|   priority    |  Int   |   Yes    |   the priority of the task   |
+|   priority    |  Int   |    No    |   the priority of the task   |
 |   due_date    |  Date  |    No    | the Date which task ended at |
 |  status_code  | String |   Yes    |  the status_code   for task  |
 

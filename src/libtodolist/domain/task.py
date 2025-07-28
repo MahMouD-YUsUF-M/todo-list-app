@@ -1,6 +1,7 @@
 from datetime import datetime
 from typing import Optional
-from unicodedata import category
+
+from pydantic import field_validator
 
 from libtodolist.data import entities
 from libtodolist.exceptions import ForbiddenActionException, TaskValidationException
@@ -17,10 +18,10 @@ def task_format(raw_rows):
     the_task = task.Tasks(tasks=the_tasks, categories=the_categories, statuses=the_statuses)
     for row in raw_rows:
         the_task.tasks.append(
-            task.TaskForTasks(title=row["title"], status_code=row["Status_code"], category_code=row["Category_code"])
+            task.TaskForTasks(title=row["title"], status_code=row["status_code"], category_code=row["category_code"])
         )
-        the_task.categories.append(task.CategoryForTask(code=row["code"], label=row["Category_label"]))
-        the_task.statuses.append(task.StatusForTasks(code=row["code"], label=row["Status_label"]))
+        the_task.categories.append(task.CategoryForTask(code=row["code"], label=row["category_label"]))
+        the_task.statuses.append(task.StatusForTasks(code=row["code"], label=row["status_label"]))
     return the_task
 
 
@@ -42,11 +43,17 @@ class GetTaskByCode(BaseModel):
 
 
 class AddTask(BaseModel):
-    title: Optional[str] = None
+    title: str
     description: Optional[str] = None
     priority: Optional[int] = None
     category_code: str
     status_code: str
+
+    @field_validator('title')
+    def validate_title(cls, value: str) -> str:
+        if not value.isalnum():
+            raise ValueError('title must be alphanumeric')
+        return value
 
     def execute(self, ctx, session):
         code = self.generate_task_code()
