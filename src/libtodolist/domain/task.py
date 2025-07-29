@@ -4,7 +4,7 @@ from typing import Optional
 from pydantic import field_validator
 
 from libtodolist.data import entities
-from libtodolist.exceptions import ForbiddenActionException, TaskValidationException
+from libtodolist.exceptions import ForbiddenActionException, TaskValidationException , StatusValidationException
 from libtodolist.messages import category, status
 from libtodolist.messages import task
 from libutil.util import BaseModel
@@ -59,7 +59,7 @@ class AddTask(BaseModel):
         code = self.generate_task_code()
         status = entities.status.get_by_code(session.conn, self.status_code)
         if not status:
-            entities.status.insert_status(session.conn, self.status_code, 'label')
+            raise StatusValidationException(f"Status {self.status_code} does not exist!")
 
         id_category = entities.category.get_id_by_code(session.conn, self.category_code)
         id_staus = entities.status.get_id_by_code(session.conn, self.status_code)
