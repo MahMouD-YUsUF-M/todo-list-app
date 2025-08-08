@@ -4,7 +4,7 @@ from fastapi.params import Depends
 from libtodolist import domain
 from libtodolist.context import RequestContext
 from libtodolist.db_session import TodolistSession
-from libtodolist.messages.task import GetTaskResponse, ResponseBaseModel
+from libtodolist.messages.task import GetTaskResponse, GetTasksResponse, ResponseBaseModel, tasks_format, task_format
 from .dependencies import get_request_context
 
 router = APIRouter()
@@ -15,9 +15,9 @@ def get_tasks(
     ctx: RequestContext = Depends(get_request_context),
 ):
     with TodolistSession() as session:
-        tasks = domain.task.GetTasks().execute(ctx, session)
+        tasks = tasks_format(domain.task.GetTasks().execute(ctx, session))
 
-    return GetTaskResponse(success=True, data=tasks)
+    return GetTasksResponse(success=True, data=tasks)
 
 
 @router.get('/{code}')
@@ -26,8 +26,7 @@ def get_task(
     ctx: RequestContext = Depends(get_request_context),
 ):
     with TodolistSession() as session:
-        tasks = msg.execute(ctx, session)
-
+        tasks = task_format(msg.execute(ctx, session))
     return GetTaskResponse(success=True, data=tasks)
 
 

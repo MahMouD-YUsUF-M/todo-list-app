@@ -44,5 +44,6 @@ class CategoryValidationException(ClientException):
 class TaskValidationException(ClientException):
     pass
 
+
 class StatusValidationException(ClientException):
     pass

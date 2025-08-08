@@ -4,32 +4,16 @@ from typing import Optional
 from pydantic import field_validator
 
 from libtodolist.data import entities
-from libtodolist.exceptions import ForbiddenActionException, TaskValidationException , StatusValidationException
+from libtodolist.exceptions import ForbiddenActionException, TaskValidationException, StatusValidationException
 from libtodolist.messages import category, status
-from libtodolist.messages import task
 from libutil.util import BaseModel
-
-
-def task_format(raw_rows):
-
-    the_tasks = []
-    the_categories = []
-    the_statuses = []
-    the_task = task.Tasks(tasks=the_tasks, categories=the_categories, statuses=the_statuses)
-    for row in raw_rows:
-        the_task.tasks.append(
-            task.TaskForTasks(title=row["title"], status_code=row["status_code"], category_code=row["category_code"])
-        )
-        the_task.categories.append(task.CategoryForTask(code=row["code"], label=row["category_label"]))
-        the_task.statuses.append(task.StatusForTasks(code=row["code"], label=row["status_label"]))
-    return the_task
 
 
 class GetTasks(BaseModel):
 
     def execute(self, ctx, session):
         raw_rows = entities.task.get_all_user_tasks(session.conn, ctx.id_user)
-        tasks = task_format(raw_rows)
+        tasks = raw_rows
         return tasks
 
 
@@ -37,8 +21,8 @@ class GetTaskByCode(BaseModel):
     code: str
 
     def execute(self, ctx, session):
-        raw_rows = entities.task.get_all_user_tasks(session.conn, ctx.id_user, self.code)
-        tasks = task_format(raw_rows)
+        raw_rows = entities.task.get_user_specific_tasks(session.conn, ctx.id_user, self.code)
+        tasks = raw_rows
         return tasks
 
 

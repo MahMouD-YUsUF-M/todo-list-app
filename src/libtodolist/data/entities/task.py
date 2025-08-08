@@ -4,14 +4,13 @@ from libtodolist.data.models import tables
 from libutil.sqlutil import insert_row
 
 
-def get_all_user_tasks(conn, id_user, code=None):
+def get_all_user_tasks(conn, id_user):
     return sql(
         conn,
         '''
         SELECT t.code,
                t.title,
-               t.description,
-               t.priority,
+        
         
                c.code  as category_code,
                c.label as category_label,
@@ -26,13 +25,38 @@ def get_all_user_tasks(conn, id_user, code=None):
         
         WHERE t.id_user = :id_user
           and t.is_active = 1 
-                {% if code is not none %}
-                  AND t.code = :code
-                {% endif %}
+        ''',
+        id_user=id_user,
+    ).dicts()
+
+
+def get_user_specific_tasks(conn, id_user, code):
+    return sql(
+        conn,
+        '''
+        SELECT t.code,
+               t.title,
+               t.description,
+               t.priority,
+
+               c.code  as category_code,
+               c.label as category_label,
+
+               s.code  as status_code,
+               s.label as status_label
+
+        FROM task as t
+                 INNER JOIN category as c on t.id_category = c.id_category
+
+                 INNER JOIN status as s on t.id_status = s.id_status
+
+        WHERE t.id_user = :id_user
+          AND t.is_active = 1
+          AND t.code = :code
         ''',
         id_user=id_user,
         code=code,
-    ).dicts()
+    ).dict()
 
 
 def insert_task(conn, id_user, code, title, description, priority, id_category, id_status):
