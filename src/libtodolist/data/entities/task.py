@@ -12,25 +12,25 @@ def get_all_user_tasks(conn, id_user):
                t.title,
         
         
-               c.code  as category_code,
-               c.label as category_label,
+               c.code  AS category_code,
+               c.label AS category_label,
         
-               s.code  as status_code,
-               s.label as status_label
+               s.code  AS status_code,
+               s.label AS status_label
         
-        FROM task as t
-                 INNER JOIN category as c on t.id_category = c.id_category
+        FROM task AS t
+                 INNER JOIN category AS c ON t.id_category = c.id_category
         
-                 INNER JOIN status as s on t.id_status = s.id_status
+                 INNER JOIN status AS s ON t.id_status = s.id_status
         
         WHERE t.id_user = :id_user
-          and t.is_active = 1 
+          AND t.is_active = 1 
         ''',
         id_user=id_user,
     ).dicts()
 
 
-def get_user_specific_tasks(conn, id_user, code):
+def get_user_specific_task(conn, id_user, code):
     return sql(
         conn,
         '''
@@ -39,16 +39,16 @@ def get_user_specific_tasks(conn, id_user, code):
                t.description,
                t.priority,
 
-               c.code  as category_code,
-               c.label as category_label,
+               c.code  AS category_code,
+               c.label AS category_label,
 
-               s.code  as status_code,
-               s.label as status_label
+               s.code  AS status_code,
+               s.label AS status_label
 
-        FROM task as t
-                 INNER JOIN category as c on t.id_category = c.id_category
+        FROM task AS t
+                 INNER JOIN category AS c ON t.id_category = c.id_category
 
-                 INNER JOIN status as s on t.id_status = s.id_status
+                 INNER JOIN status AS s ON t.id_status = s.id_status
 
         WHERE t.id_user = :id_user
           AND t.is_active = 1
@@ -115,7 +115,7 @@ def delete_task_by_code(conn, id_user, code):
         DELETE
         FROM task
         WHERE code = :code
-          and id_user = :id_user  
+          AND id_user = :id_user  
                ''',
         code=code,
         id_user=id_user,

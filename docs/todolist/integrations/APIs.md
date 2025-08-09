@@ -261,7 +261,7 @@ GET /v1/tasks/{code}
 |   code    | String |    No    | Unique code of the task |
 
 
-### Path ParametersFor Specific Task
+### Path Parameters For Specific Task
 | Parameter |  Type  | Required |       Description       |
 |:---------:|:------:|:--------:|:-----------------------:|
 |   code    | String |   Yes    | Unique code of the task |

@@ -12,8 +12,7 @@ from libutil.util import BaseModel
 class GetTasks(BaseModel):
 
     def execute(self, ctx, session):
-        raw_rows = entities.task.get_all_user_tasks(session.conn, ctx.id_user)
-        tasks = raw_rows
+        tasks = entities.task.get_all_user_tasks(session.conn, ctx.id_user)
         return tasks
 
 
@@ -21,9 +20,8 @@ class GetTaskByCode(BaseModel):
     code: str
 
     def execute(self, ctx, session):
-        raw_rows = entities.task.get_user_specific_tasks(session.conn, ctx.id_user, self.code)
-        tasks = raw_rows
-        return tasks
+        task = entities.task.get_user_specific_task(session.conn, ctx.id_user, self.code)
+        return task
 
 
 class AddTask(BaseModel):
@@ -44,6 +42,9 @@ class AddTask(BaseModel):
         status = entities.status.get_by_code(session.conn, self.status_code)
         if not status:
             raise StatusValidationException(f"Status {self.status_code} does not exist!")
+        category = entities.category.get_by_code(session.conn, self.category_code)
+        if not category:
+            raise StatusValidationException(f"Category{self.category_code} does not exist!")
 
         id_category = entities.category.get_id_by_code(session.conn, self.category_code)
         id_staus = entities.status.get_id_by_code(session.conn, self.status_code)
@@ -82,7 +83,7 @@ class UpdateTask(BaseModel):
         )
 
     def _validate(self, conn, ctx):
-        task = entities.task.get_all_user_tasks(conn.conn, ctx.id_user, self.code)
+        task = entities.task.get_user_specific_task(conn.conn, ctx.id_user, self.code)
 
         if not task:
             raise TaskValidationException(f"Task {self.code} does not exist!")
@@ -98,7 +99,7 @@ class DeleteTask(BaseModel):
         entities.task.delete_task_by_code(session.conn, ctx.id_user, self.code)
 
     def _validate(self, conn, ctx):
-        task = entities.task.get_all_user_tasks(conn.conn, ctx.id_user, self.code)
+        task = entities.task.get_user_specific_task(conn.conn, ctx.id_user, self.code)
 
         if not task:
             raise TaskValidationException(f"Task {self.code} does not exist!")
